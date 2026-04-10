@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#d92f26",
+                        "surface-container-highest": "#2e363a",
+                        "primary": "#ffb870",
+                        "primary-fixed": "#ffdcbe",
+                        "surface-bright": "#323a3f",
+                        "tertiary": "#ffb4a9",
+                        "on-error-container": "#ffdad6",
+                        "outline": "#8a919c",
+                        "inverse-surface": "#dbe4e9",
+                        "error": "#ffb4ab",
+                        "on-surface": "#dbe4e9",
+                        "on-secondary-fixed": "#001d34",
+                        "on-tertiary": "#690002",
+                        "surface": "#0c1419",
+                        "surface-variant": "#2e363a",
+                        "on-background": "#dbe4e9",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#151d21",
+                        "surface-container-high": "#232b30",
+                        "secondary-fixed-dim": "#99cbff",
+                        "outline-variant": "#404751",
+                        "secondary-fixed": "#cfe5ff",
+                        "on-secondary-container": "#f6f8ff",
+                        "inverse-on-surface": "#293236",
+                        "on-secondary": "#003355",
+                        "inverse-primary": "#8b5000",
+                        "surface-container-lowest": "#070f13",
+                        "primary-container": "#a76200",
+                        "on-primary-fixed": "#2c1600",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "on-tertiary-container": "#fff7f6",
+                        "on-secondary-fixed-variant": "#004a78",
+                        "surface-dim": "#0c1419",
+                        "on-primary": "#4a2800",
+                        "primary-fixed-dim": "#ffb870",
+                        "surface-container": "#192125",
+                        "secondary": "#99cbff",
+                        "on-tertiary-fixed": "#410001",
+                        "on-primary-fixed-variant": "#693c00",
+                        "surface-tint": "#ffb870",
+                        "secondary-container": "#0177bd",
+                        "background": "#0c1419",
+                        "on-surface-variant": "#c0c7d2",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-error": "#690005",
+                        "on-primary-container": "#fff7f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .telemetry-font { font-family: 'JetBrains Mono', monospace; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface selection:bg-primary selection:text-on-primary-fixed min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-xl shadow-2xl shadow-sky-900/20 bg-slate-900/10 dark:bg-slate-50/5">
+<div class="flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sky-700 dark:text-sky-400" data-icon="flight_takeoff">flight_takeoff</span>
+<h1 class="text-lg font-black tracking-[0.2em] text-sky-800 dark:text-sky-500 font-['Inter'] uppercase">KINETIC HORIZON</h1>
+</div>
+<div class="hidden md:flex items-center gap-8 font-['Inter'] font-bold tracking-widest uppercase text-xs">
+<span class="text-slate-400 hover:opacity-80 transition-opacity cursor-pointer active:scale-95 duration-150">MISSION</span>
+<span class="text-slate-400 hover:opacity-80 transition-opacity cursor-pointer active:scale-95 duration-150">TELEMETRY</span>
+<span class="text-sky-400">AUTH</span>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col md:flex-row min-h-screen">
+<!-- Hero Section (Top on mobile, Left on desktop) -->
+<section class="relative w-full h-[353px] md:h-screen md:w-1/2 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent z-10 md:bg-gradient-to-r"></div>
+<img alt="High contrast glider over mountains" class="absolute inset-0 w-full h-full object-cover grayscale contrast-125 opacity-60" data-alt="cinematic wide angle shot of a sleek white glider soaring over dark jagged alpine peaks at dusk with dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV83k_HkbUFqcmnErW3JyxOP9nCHlbpxr8dGiX_P3uCvH4bKDDMOOpDt3wd_4ulSe2GKyEvNpD4iFzGoxkrjxEswfaInD9oNnYxGoDErlIR4qeBC20lEkEXkdyrlQzqw1Ls0iDypmEEMm9mOTm3WMP0q_g_wszPnTz7lsJewURuJtM3ZK72YvBJrVMTBoagz9szuwr-rurb0dJDgPbHfTbyoE9-8uHfTG-8Q8BNjd9xLrvEln5U1Cfn6ejPzgpk8OLJRvKfRJYVE8"/>
+<div class="absolute inset-0 z-20 flex flex-col justify-end p-8 md:p-16">
+<div class="space-y-2">
+<span class="font-mono text-primary text-xs tracking-widest uppercase opacity-80">System Ready</span>
+<h2 class="font-headline font-black text-4xl md:text-6xl text-on-surface leading-none tracking-tighter">
+                        ASCEND TO <br/>NEW PEAKS.
+                    </h2>
+</div>
+</div>
+</section>
+<!-- Login Section (Bottom on mobile, Right on desktop) -->
+<section class="w-full flex-grow md:w-1/2 flex items-center justify-center p-8 md:p-24 bg-surface-container-lowest">
+<div class="w-full max-w-md space-y-12">
+<div class="space-y-4">
+<h3 class="text-on-surface font-headline font-bold text-2xl tracking-tight uppercase">Pilot Authentication</h3>
+<p class="text-on-surface-variant font-label text-sm leading-relaxed max-w-xs">
+                        Enter your credentials to synchronize with the Horizon Telemetry Network.
+                    </p>
+</div>
+<form class="space-y-8">
+<!-- Input Fields with Glassmorphism & Tonal Layering -->
+<div class="space-y-6">
+<div class="group relative">
+<label class="absolute -top-3 left-4 px-2 bg-surface-container-lowest text-[10px] font-mono tracking-widest text-secondary uppercase z-10">Pilot ID</label>
+<div class="relative flex items-center bg-surface-container p-4 rounded-lg focus-within:bg-surface-bright transition-all duration-300">
+<span class="material-symbols-outlined text-outline-variant mr-3" data-icon="badge">badge</span>
+<input class="w-full bg-transparent border-none text-on-surface placeholder:text-outline-variant font-mono focus:ring-0 text-sm" placeholder="AV-SPEC-000" type="text"/>
+</div>
+</div>
+<div class="group relative">
+<label class="absolute -top-3 left-4 px-2 bg-surface-container-lowest text-[10px] font-mono tracking-widest text-secondary uppercase z-10">Password</label>
+<div class="relative flex items-center bg-surface-container p-4 rounded-lg focus-within:bg-surface-bright transition-all duration-300">
+<span class="material-symbols-outlined text-outline-variant mr-3" data-icon="lock">lock</span>
+<input class="w-full bg-transparent border-none text-on-surface placeholder:text-outline-variant font-mono focus:ring-0 text-sm" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+<!-- Action Button: High Visibility Primary Gradient -->
+<div class="space-y-6">
+<button class="w-full py-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed font-headline font-extrabold uppercase tracking-widest text-sm shadow-xl shadow-primary/10 active:scale-95 transition-transform">
+                            Initialize Sequence
+                        </button>
+<div class="flex justify-between items-center px-2">
+<button class="text-secondary text-[10px] font-mono uppercase tracking-tighter hover:text-primary transition-colors" type="button">Forgot Comm-Key?</button>
+<button class="text-outline text-[10px] font-mono uppercase tracking-tighter hover:text-on-surface transition-colors" type="button">New Registration</button>
+</div>
+</div>
+</form>
+<!-- Floating Data Visual (Asymmetric telemetry) -->
+<div class="pt-8 border-t border-outline-variant/10 flex gap-8">
+<div class="flex flex-col">
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest text-outline">Network</span>
+<span class="telemetry-font text-xl text-primary">ENCRYPTED</span>
+</div>
+<div class="flex flex-col">
+<span class="font-['Inter'] text-[10px] font-bold uppercase tracking-widest text-outline">Latency</span>
+<span class="telemetry-font text-xl text-on-surface">14ms</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 w-full z-50 bg-[#070f13] border-t border-sky-900/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-3 w-full gap-4">
+<span class="font-['JetBrains_Mono'] text-[10px] tracking-tighter uppercase text-slate-500">© 2024 KINETIC HORIZON | AV-SPEC 8.1</span>
+<div class="flex gap-6">
+<span class="font-['JetBrains_Mono'] text-[10px] tracking-tighter uppercase text-slate-500 hover:text-sky-400 transition-colors cursor-pointer">SYSTEM STATUS</span>
+<span class="font-['JetBrains_Mono'] text-[10px] tracking-tighter uppercase text-slate-500 hover:text-sky-400 transition-colors cursor-pointer">LEGAL</span>
+<span class="font-['JetBrains_Mono'] text-[10px] tracking-tighter uppercase text-slate-500 hover:text-sky-400 transition-colors cursor-pointer">SUPPORT</span>
+</div>
+</div>
+</footer>
+</body></html>

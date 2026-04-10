@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THERMA MAP - ThermaGlide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#006875",
+                        "tertiary-fixed-dim": "#24f07e",
+                        "primary-container": "#fd9000",
+                        "on-primary-fixed-variant": "#532b00",
+                        "surface-dim": "#070f13",
+                        "error-container": "#b92902",
+                        "tertiary-dim": "#24f07e",
+                        "primary-fixed": "#fd9000",
+                        "on-error-container": "#ffd2c8",
+                        "surface-container-high": "#162126",
+                        "error-dim": "#d53d18",
+                        "background": "#070f13",
+                        "surface-bright": "#212e34",
+                        "error": "#ff7351",
+                        "outline": "#6e777c",
+                        "on-primary-container": "#462400",
+                        "on-secondary-container": "#e8fbff",
+                        "on-primary-fixed": "#1e0c00",
+                        "on-tertiary-fixed": "#004820",
+                        "tertiary-fixed": "#3fff8b",
+                        "secondary-fixed": "#26e6ff",
+                        "inverse-on-surface": "#4e565b",
+                        "outline-variant": "#41494e",
+                        "surface-tint": "#ffa44c",
+                        "tertiary": "#b5ffc2",
+                        "on-error": "#450900",
+                        "on-surface-variant": "#a4acb2",
+                        "surface-container-lowest": "#000000",
+                        "on-tertiary": "#006731",
+                        "primary": "#ffa44c",
+                        "on-secondary-fixed": "#003a42",
+                        "on-background": "#eff8fd",
+                        "inverse-primary": "#8f4f00",
+                        "inverse-surface": "#f4faff",
+                        "on-primary": "#552d00",
+                        "secondary-dim": "#00d4ec",
+                        "on-tertiary-fixed-variant": "#006832",
+                        "primary-fixed-dim": "#ea8400",
+                        "tertiary-container": "#3fff8b",
+                        "primary-dim": "#ea8400",
+                        "secondary": "#00e3fd",
+                        "surface-container": "#111b20",
+                        "on-secondary": "#004d57",
+                        "surface": "#070f13",
+                        "on-surface": "#eff8fd",
+                        "surface-container-highest": "#1c272d",
+                        "on-secondary-fixed-variant": "#005964",
+                        "on-tertiary-container": "#005d2c",
+                        "surface-variant": "#1c272d",
+                        "secondary-fixed-dim": "#00d7f0",
+                        "surface-container-low": "#0c1519"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: radial-gradient(circle at 50% 50%, rgba(253, 144, 0, 0.15) 0%, rgba(7, 15, 19, 0) 70%);
+        }
+        .thermal-hotspot {
+            background: radial-gradient(circle, rgba(255, 115, 81, 0.4) 0%, rgba(255, 164, 76, 0.2) 50%, rgba(255, 164, 76, 0) 100%);
+        }
+        .glass-hud {
+            backdrop-filter: blur(24px);
+            background-color: rgba(28, 39, 45, 0.6);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-[#0c1519] dark:bg-[#0c1519] flex justify-between items-center px-6 py-4 w-full docked full-width top-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#ffa44c] dark:text-[#ffa44c]" data-icon="flight_takeoff">flight_takeoff</span>
+<h1 class="font-['Space_Grotesk'] tracking-tighter text-lg font-bold text-[#eff8fd] font-black tracking-tight">THERMAGLIDE</h1>
+</div>
+<button class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest text-[#ffa44c] hover:bg-[#1c272d] transition-colors px-4 py-1 rounded-sm active:scale-95 duration-75">
+            SYNC
+        </button>
+</header>
+<main class="relative h-screen w-full pt-14 pb-20">
+<!-- Map Canvas Placeholder -->
+<div class="absolute inset-0 z-0 bg-surface-container-lowest">
+<div class="w-full h-full opacity-60 mix-blend-luminosity grayscale" data-alt="Dark satellite topographic map of a mountainous region with high contrast ridges and deep valleys under moonlight style" data-location="Swiss Alps" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_vpKkE7v6wdQhbkjz0lq9-GLbd-czmiXqgaVbxjyrqNDlC_4fz0GPrbEvgnBUb2Rq8istmV1NJ2wAcIel1s52auhiD_iwPWmoS-1YYAm8JXBN1nyBJWAtk7XldNOhTdaryVo6_WNbexVpHBDKgjjZlC5JTqf_P-qz_zcSpeeu2uDqLGwUzhkjA5MBDLoOqEpzphWQuQQIBNbhAT33kG4pyAkfuwDRIVVQC41tn4PgmyTrzr8jNHuI42YObwtcpyzN1uFUcWIMiQU'); background-size: cover; background-position: center;">
+</div>
+<!-- Heatmap Thermal Overlays -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- Thermal Cluster 1 -->
+<div class="thermal-hotspot absolute top-[30%] left-[40%] w-64 h-64 rounded-full blur-2xl"></div>
+<div class="thermal-hotspot absolute top-[35%] left-[42%] w-32 h-32 rounded-full blur-xl border border-primary/20"></div>
+<!-- Thermal Cluster 2 -->
+<div class="thermal-hotspot absolute top-[60%] left-[20%] w-80 h-80 rounded-full blur-3xl opacity-60"></div>
+<!-- Thermal Cluster 3 -->
+<div class="thermal-hotspot absolute top-[15%] left-[75%] w-48 h-48 rounded-full blur-2xl"></div>
+</div>
+<!-- Wind Vector Overlay Sim -->
+<div class="absolute inset-0 grid grid-cols-12 grid-rows-12 opacity-30 pointer-events-none">
+<!-- Wind particles would go here; using icons to represent vectors -->
+<div class="flex items-center justify-center"><span class="material-symbols-outlined text-secondary text-xs rotate-45">north_east</span></div>
+<div class="flex items-center justify-center"><span class="material-symbols-outlined text-secondary text-xs rotate-45">north_east</span></div>
+<div class="flex items-center justify-center"><span class="material-symbols-outlined text-secondary text-xs rotate-[50deg]">north_east</span></div>
+<!-- ... repeated grid ... -->
+</div>
+</div>
+<!-- Floating UI Elements -->
+<!-- Top of Lift Readout -->
+<div class="absolute top-20 left-1/2 -translate-x-1/2 z-10">
+<div class="glass-hud px-6 py-2 rounded-sm border border-outline-variant/20 flex flex-col items-center">
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Top of Lift</span>
+<div class="flex items-baseline gap-1">
+<span class="font-headline text-2xl font-black text-primary tracking-tight">3,850</span>
+<span class="font-label text-xs text-on-surface-variant font-medium">m MSL</span>
+</div>
+</div>
+</div>
+<!-- Left Column: Telemetry Feed (Technical Asymmetry) -->
+<div class="absolute left-6 top-24 z-10 flex flex-col gap-4">
+<div class="glass-hud p-4 rounded-sm border-l-2 border-primary w-48">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Avg Lift</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline text-3xl font-bold text-on-surface">4.2</span>
+<span class="font-label text-xs text-on-surface-variant">m/s</span>
+</div>
+</div>
+<div class="glass-hud p-4 rounded-sm border-l-2 border-secondary w-48">
+<div class="flex justify-between items-start mb-2">
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Wind 2k</span>
+<span class="material-symbols-outlined text-secondary text-sm" data-icon="air">air</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline text-3xl font-bold text-on-surface">18</span>
+<span class="font-label text-xs text-on-surface-variant">kt</span>
+</div>
+</div>
+</div>
+<!-- Map Controls (Pinned Right Edge) -->
+<div class="absolute right-0 top-1/2 -translate-y-1/2 z-10 flex flex-col gap-[2px]">
+<button class="bg-surface-container-high hover:bg-surface-bright p-4 text-on-surface border-r-2 border-primary transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-bright p-4 text-on-surface border-r-2 border-outline-variant transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-bright p-4 text-on-surface border-r-2 border-outline-variant transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-bright p-4 text-on-surface border-r-2 border-outline-variant transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="bg-surface-container-high hover:bg-surface-bright p-4 text-on-surface border-r-2 border-outline-variant transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+</div>
+<!-- Time Slider HUD -->
+<div class="absolute bottom-6 left-6 right-6 z-10">
+<div class="glass-hud p-4 rounded-sm border border-outline-variant/10 flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<button class="bg-primary p-2 rounded-sm text-on-primary">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div>
+<span class="block font-headline text-sm font-bold text-on-surface">14:30</span>
+<span class="block font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Local Time</span>
+</div>
+</div>
+<div class="flex gap-4">
+<span class="font-label text-[10px] text-tertiary-fixed font-bold bg-on-tertiary/20 px-2 py-1 rounded-sm uppercase tracking-tighter">Peak Lift Window</span>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">+2h Forecast</span>
+</div>
+</div>
+<!-- Visual Slider -->
+<div class="relative w-full h-8 flex items-center">
+<div class="absolute inset-0 bg-surface-container-highest rounded-full h-1 my-auto"></div>
+<div class="absolute left-0 right-1/2 bg-primary rounded-full h-1 my-auto"></div>
+<div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-on-surface border-2 border-primary rounded-full cursor-pointer shadow-lg shadow-primary/20"></div>
+<!-- Time Markers -->
+<div class="absolute top-6 left-0 right-0 flex justify-between px-1">
+<span class="text-[9px] text-on-surface-variant font-medium">10:00</span>
+<span class="text-[9px] text-on-surface-variant font-medium">12:00</span>
+<span class="text-[9px] text-primary font-bold">14:00</span>
+<span class="text-[9px] text-on-surface-variant font-medium">16:00</span>
+<span class="text-[9px] text-on-surface-variant font-medium">18:00</span>
+<span class="text-[9px] text-on-surface-variant font-medium">20:00</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-2 bg-[#070f13] dark:bg-[#070f13] z-50">
+<!-- Map (Active) -->
+<a class="flex flex-col items-center justify-center text-[#ffa44c] bg-[#1c272d] rounded-sm py-2 px-4 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest mt-1">Map</span>
+</a>
+<!-- Route -->
+<a class="flex flex-col items-center justify-center text-[#a4acb2] py-2 px-4 hover:text-[#eff8fd] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest mt-1">Route</span>
+</a>
+<!-- Skew-T -->
+<a class="flex flex-col items-center justify-center text-[#a4acb2] py-2 px-4 hover:text-[#eff8fd] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest mt-1">Skew-T</span>
+</a>
+<!-- Briefing -->
+<a class="flex flex-col items-center justify-center text-[#a4acb2] py-2 px-4 hover:text-[#eff8fd] transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest mt-1">Briefing</span>
+</a>
+</nav>
+</body></html>

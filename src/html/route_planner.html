@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ThermaGlide Route Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#006875",
+                    "tertiary-fixed-dim": "#24f07e",
+                    "primary-container": "#fd9000",
+                    "on-primary-fixed-variant": "#532b00",
+                    "surface-dim": "#070f13",
+                    "error-container": "#b92902",
+                    "tertiary-dim": "#24f07e",
+                    "primary-fixed": "#fd9000",
+                    "on-error-container": "#ffd2c8",
+                    "surface-container-high": "#162126",
+                    "error-dim": "#d53d18",
+                    "background": "#070f13",
+                    "surface-bright": "#212e34",
+                    "error": "#ff7351",
+                    "outline": "#6e777c",
+                    "on-primary-container": "#462400",
+                    "on-secondary-container": "#e8fbff",
+                    "on-primary-fixed": "#1e0c00",
+                    "on-tertiary-fixed": "#004820",
+                    "tertiary-fixed": "#3fff8b",
+                    "secondary-fixed": "#26e6ff",
+                    "inverse-on-surface": "#4e565b",
+                    "outline-variant": "#41494e",
+                    "surface-tint": "#ffa44c",
+                    "tertiary": "#b5ffc2",
+                    "on-error": "#450900",
+                    "on-surface-variant": "#a4acb2",
+                    "surface-container-lowest": "#000000",
+                    "on-tertiary": "#006731",
+                    "primary": "#ffa44c",
+                    "on-secondary-fixed": "#003a42",
+                    "on-background": "#eff8fd",
+                    "inverse-primary": "#8f4f00",
+                    "inverse-surface": "#f4faff",
+                    "on-primary": "#552d00",
+                    "secondary-dim": "#00d4ec",
+                    "on-tertiary-fixed-variant": "#006832",
+                    "primary-fixed-dim": "#ea8400",
+                    "tertiary-container": "#3fff8b",
+                    "primary-dim": "#ea8400",
+                    "secondary": "#00e3fd",
+                    "surface-container": "#111b20",
+                    "on-secondary": "#004d57",
+                    "surface": "#070f13",
+                    "on-surface": "#eff8fd",
+                    "surface-container-highest": "#1c272d",
+                    "on-secondary-fixed-variant": "#005964",
+                    "on-tertiary-container": "#005d2c",
+                    "surface-variant": "#1c272d",
+                    "secondary-fixed-dim": "#00d7f0",
+                    "surface-container-low": "#0c1519"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .waypoint-path {
+            stroke-dasharray: 8 4;
+        }
+        .terrain-gradient {
+            fill: url(#terrain-fill);
+        }
+        .thermal-gradient {
+            fill: url(#thermal-fill);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="bg-[#0c1519] dark:bg-[#0c1519] flex justify-between items-center px-6 py-4 w-full docked full-width top-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#ffa44c] dark:text-[#ffa44c]" data-icon="flight_takeoff">flight_takeoff</span>
+<h1 class="font-['Space_Grotesk'] tracking-tighter text-lg font-bold text-[#eff8fd]">THERMAGLIDE</h1>
+</div>
+<div class="flex items-center gap-6">
+<span class="font-['Space_Grotesk'] tracking-tighter text-lg font-bold text-[#ffa44c]">ROUTE PROFILE</span>
+<button class="bg-[#1c272d] text-[#ffa44c] px-4 py-1.5 rounded-sm font-['Space_Grotesk'] font-bold text-sm tracking-widest hover:bg-[#1c272d] transition-colors scale-95 duration-75">SYNC</button>
+</div>
+</header>
+<main class="flex flex-col min-h-screen pt-16 pb-20 overflow-hidden">
+<!-- Top Half: Map View -->
+<section class="relative h-[397px] w-full bg-surface-container-lowest overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 grayscale contrast-125" data-alt="topographic satellite map of high mountain peaks and deep valleys with high contrast dark aesthetic" data-location="Alps Mountains" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSnYkwJFHqGBCzwVngBYS-3WHJATPx9IMEFrmAu2Jg1JJ0FOetZvINtkGWorAUMar81Ned64vCwB6xQteLCHkZrmnrrkUUWngBMS3UfjMjXuRfPMvoFrliUJSxew7Yrt2zjj6bpTV7K8vrJHOtWYPLmdNwaanWOLxljupKFyUuBE37Cg2G-f_vLunOPmU76pucZeff_JU-prhL4uSL_EtFVPXviYo9bcGG_YhoFQNBY4OelTEABnvNLwdIgVruQMSqcm0qqDsAHC0"/>
+<!-- Route Overlay -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="none" viewbox="0 0 1000 500">
+<path class="waypoint-path" d="M 150 350 L 500 150 L 850 250" fill="none" stroke="#ffa44c" stroke-linecap="round" stroke-width="4"></path>
+<!-- Waypoint Markers -->
+<circle cx="150" cy="350" fill="#ffa44c" r="8"></circle>
+<circle cx="500" cy="150" fill="#ffa44c" r="8"></circle>
+<circle cx="850" cy="250" fill="#ffa44c" r="8"></circle>
+</svg>
+<!-- Map HUD -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+<div class="bg-surface-variant/60 backdrop-blur-xl p-3 rounded-sm border border-outline-variant/20">
+<div class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Total Distance</div>
+<div class="font-headline text-2xl font-bold text-secondary">142.4 <span class="text-xs text-on-surface-variant font-normal">km</span></div>
+</div>
+<div class="bg-surface-variant/60 backdrop-blur-xl p-3 rounded-sm border border-outline-variant/20">
+<div class="text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Est. Time</div>
+<div class="font-headline text-2xl font-bold text-secondary">02:14 <span class="text-xs text-on-surface-variant font-normal">hr</span></div>
+</div>
+</div>
+<!-- Waypoint Labels -->
+<div class="absolute" style="left: 15%; top: 72%;">
+<div class="bg-surface-container-highest px-2 py-1 rounded-sm text-[11px] font-bold tracking-tighter border-l-2 border-primary">WAYPOINT A</div>
+</div>
+<div class="absolute" style="left: 50%; top: 32%;">
+<div class="bg-surface-container-highest px-2 py-1 rounded-sm text-[11px] font-bold tracking-tighter border-l-2 border-primary">WAYPOINT B</div>
+</div>
+<div class="absolute" style="left: 85%; top: 52%;">
+<div class="bg-surface-container-highest px-2 py-1 rounded-sm text-[11px] font-bold tracking-tighter border-l-2 border-primary">WAYPOINT C</div>
+</div>
+</section>
+<!-- Bottom Half: Cross-Section Graph -->
+<section class="flex-1 bg-surface-container-low relative flex flex-col p-6 overflow-hidden">
+<div class="flex justify-between items-end mb-4">
+<h2 class="font-headline text-xl font-bold tracking-tight text-on-surface">VERTICAL CROSS-SECTION</h2>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-primary/40 rounded-sm"></div>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-widest">Thermal Strength</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-0.5 border-t border-dashed border-secondary"></div>
+<span class="text-[10px] font-medium text-on-surface-variant uppercase tracking-widest">Cloud Base</span>
+</div>
+</div>
+</div>
+<div class="flex-1 relative bg-surface-container-lowest border border-outline-variant/10 rounded-sm overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="terrain-fill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#41494e"></stop>
+<stop offset="100%" stop-color="#0c1519"></stop>
+</lineargradient>
+<lineargradient id="thermal-fill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffa44c" stop-opacity="0.6"></stop>
+<stop offset="100%" stop-color="#ffa44c" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#41494e" stroke-opacity="0.15" x1="0" x2="1000" y1="100" y2="100"></line>
+<line stroke="#41494e" stroke-opacity="0.15" x1="0" x2="1000" y1="200" y2="200"></line>
+<line stroke="#41494e" stroke-opacity="0.15" x1="0" x2="1000" y1="300" y2="300"></line>
+<!-- Thermal Strength (Yellow Shaded Area) -->
+<path class="thermal-gradient" d="M 0 400 Q 150 150 300 400 M 350 400 Q 500 100 650 400 M 700 400 Q 850 180 1000 400"></path>
+<!-- Cloud Base (Dashed Blue Line) -->
+<path d="M 0 120 C 250 80 750 160 1000 110" fill="none" stroke="#00e3fd" stroke-dasharray="8 6" stroke-width="2"></path>
+<!-- Terrain Profile (Dark Gray) -->
+<path class="terrain-gradient" d="M 0 400 L 0 350 L 100 370 L 250 280 L 400 340 L 500 190 L 650 320 L 800 240 L 900 360 L 1000 350 L 1000 400 Z"></path>
+<!-- Vertical Waypoint Intersects -->
+<line stroke="#ffa44c" stroke-dasharray="4 4" stroke-opacity="0.3" stroke-width="1" x1="150" x2="150" y1="0" y2="400"></line>
+<line stroke="#ffa44c" stroke-dasharray="4 4" stroke-opacity="0.3" stroke-width="1" x1="500" x2="500" y1="0" y2="400"></line>
+<line stroke="#ffa44c" stroke-dasharray="4 4" stroke-opacity="0.3" stroke-width="1" x1="850" x2="850" y1="0" y2="400"></line>
+</svg>
+<!-- Axis Labels -->
+<div class="absolute left-2 top-0 bottom-0 flex flex-col justify-between text-[10px] text-on-surface-variant font-medium py-2">
+<span>3000m</span>
+<span>2000m</span>
+<span>1000m</span>
+<span>0m</span>
+</div>
+<!-- Waypoint Markers on X-Axis -->
+<div class="absolute bottom-0 left-0 right-0 flex px-0 text-[11px] font-bold h-8 items-center">
+<div class="absolute" style="left: 15%; transform: translateX(-50%);">
+<span class="text-primary tracking-widest bg-surface-container-highest px-2 py-0.5 rounded-sm">A</span>
+</div>
+<div class="absolute" style="left: 50%; transform: translateX(-50%);">
+<span class="text-primary tracking-widest bg-surface-container-highest px-2 py-0.5 rounded-sm">B</span>
+</div>
+<div class="absolute" style="left: 85%; transform: translateX(-50%);">
+<span class="text-primary tracking-widest bg-surface-container-highest px-2 py-0.5 rounded-sm">C</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Footer Bar -->
+<div class="mt-4 grid grid-cols-4 gap-4">
+<div class="bg-surface-container p-3 rounded-sm">
+<div class="text-[9px] text-on-surface-variant uppercase tracking-widest mb-1">Peak Lift</div>
+<div class="font-headline text-lg font-bold text-tertiary">+5.2 <span class="text-[10px] font-normal text-on-surface-variant">m/s</span></div>
+</div>
+<div class="bg-surface-container p-3 rounded-sm">
+<div class="text-[9px] text-on-surface-variant uppercase tracking-widest mb-1">Avg Ground Spd</div>
+<div class="font-headline text-lg font-bold text-on-surface">64 <span class="text-[10px] font-normal text-on-surface-variant">kt</span></div>
+</div>
+<div class="bg-surface-container p-3 rounded-sm">
+<div class="text-[9px] text-on-surface-variant uppercase tracking-widest mb-1">Base Height</div>
+<div class="font-headline text-lg font-bold text-secondary">2,850 <span class="text-[10px] font-normal text-on-surface-variant">m</span></div>
+</div>
+<div class="bg-surface-container p-3 rounded-sm">
+<div class="text-[9px] text-on-surface-variant uppercase tracking-widest mb-1">Wind Component</div>
+<div class="font-headline text-lg font-bold text-error">-12 <span class="text-[10px] font-normal text-on-surface-variant">kt</span></div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-2 bg-[#070f13] dark:bg-[#070f13] z-50">
+<a class="flex flex-col items-center justify-center text-[#a4acb2] py-2 px-4 hover:text-[#eff8fd]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ffa44c] bg-[#1c272d] rounded-sm py-2 px-4 tap-highlight-none active:bg-[#1c272d]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="route">route</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest">Route</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a4acb2] py-2 px-4 hover:text-[#eff8fd]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="analytics">analytics</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest">Skew-T</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#a4acb2] py-2 px-4 hover:text-[#eff8fd]" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="description">description</span>
+<span class="font-['Inter'] text-[11px] font-medium uppercase tracking-widest">Briefing</span>
+</a>
+</nav>
+</body></html>

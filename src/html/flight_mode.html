@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ThermaGlide | Flight Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#323a3f",
+                        "secondary-fixed-dim": "#99cbff",
+                        "primary": "#ffb870",
+                        "surface-container-lowest": "#070f13",
+                        "on-tertiary": "#690002",
+                        "on-primary-fixed-variant": "#693c00",
+                        "on-primary-fixed": "#2c1600",
+                        "surface-container-low": "#151d21",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#2e363a",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed": "#410001",
+                        "on-tertiary-fixed-variant": "#930005",
+                        "tertiary-fixed": "#ffdad5",
+                        "outline": "#8a919c",
+                        "primary-fixed-dim": "#ffb870",
+                        "surface-dim": "#0c1419",
+                        "outline-variant": "#404751",
+                        "on-primary-container": "#fff7f3",
+                        "inverse-primary": "#8b5000",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "on-background": "#dbe4e9",
+                        "surface": "#0c1419",
+                        "surface-container": "#192125",
+                        "secondary": "#99cbff",
+                        "tertiary": "#ffb4a9",
+                        "on-tertiary-container": "#fff7f6",
+                        "secondary-fixed": "#cfe5ff",
+                        "on-secondary": "#003355",
+                        "surface-variant": "#2e363a",
+                        "on-surface-variant": "#c0c7d2",
+                        "on-error": "#690005",
+                        "inverse-surface": "#dbe4e9",
+                        "surface-container-high": "#232b30",
+                        "primary-container": "#a76200",
+                        "on-secondary-fixed-variant": "#004a78",
+                        "tertiary-container": "#d92f26",
+                        "on-secondary-fixed": "#001d34",
+                        "surface-tint": "#ffb870",
+                        "primary-fixed": "#ffdcbe",
+                        "on-primary": "#4a2800",
+                        "secondary-container": "#0177bd",
+                        "inverse-on-surface": "#293236",
+                        "on-surface": "#dbe4e9",
+                        "on-secondary-container": "#f6f8ff",
+                        "background": "#0c1419"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .mono-data { font-family: 'JetBrains Mono', monospace; }
+        .glass-panel {
+            background: rgba(25, 33, 37, 0.8);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface overflow-hidden h-screen w-screen">
+<!-- Top Navigation Anchor -->
+<header class="fixed top-0 w-full flex justify-between items-center px-6 h-16 z-50 bg-neutral-900/80 backdrop-blur-xl shadow-2xl shadow-black/20">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sky-500" data-icon="flight_takeoff">flight_takeoff</span>
+<span class="text-xl font-black text-white tracking-tighter">CRUISE</span>
+</div>
+<div class="flex items-center gap-6">
+<span class="text-[10px] uppercase tracking-[0.2em] font-mono text-primary animate-pulse">VFR SIGNAL: STRONG</span>
+<span class="material-symbols-outlined text-neutral-500 hover:bg-white/10 transition-colors p-2 rounded-full cursor-pointer" data-icon="settings">settings</span>
+</div>
+</header>
+<!-- Full Bleed Map Background -->
+<main class="relative w-full h-full pt-16">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover grayscale opacity-40 mix-blend-luminosity" data-alt="topographic 3D terrain map of high mountain peaks in dark mode with deep shadows and muted gray tones" data-location="Swiss Alps" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKOJDEyVgSL8qSzWanjnDWhF2obzG4SioTMSshYIRy6T8NaFEKftHJ8QzBC5-YVuToT7yJ03wj22Sw8UHlBNuoeB8E86i17c3YX5XEvNbGbZcquoBp9R6z-635D1CphfpyUpB9qnM0_PMt9LgkednTmw4Z9nuePT_nF4TwuKjXxMS0zAAwrwGTiOhre_OiQmYYW2aDRjWf0IaKTWOg5TBV4itLrTKSqqP3eekaiGs-lZh4eqDGFK05EbkpJDMavwS3o_9j-GFRYXM"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/20 via-transparent to-surface-container-lowest/80"></div>
+</div>
+<!-- Center Heading Indicator -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative w-64 h-64 flex items-center justify-center border-2 border-outline-variant/20 rounded-full">
+<div class="absolute -top-6 text-primary font-mono text-sm">N</div>
+<div class="absolute -bottom-6 text-on-surface-variant font-mono text-sm">S</div>
+<div class="absolute -left-6 text-on-surface-variant font-mono text-sm">W</div>
+<div class="absolute -right-6 text-on-surface-variant font-mono text-sm">E</div>
+<!-- Aircraft Icon -->
+<div class="rotate-[42deg] transform transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-5xl" data-icon="navigation" style="font-variation-settings: 'FILL' 1;">navigation</span>
+</div>
+<!-- Digital Readout -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 translate-y-8 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant/30">
+<span class="mono-data text-xl font-bold tracking-tighter">042°</span>
+</div>
+</div>
+</div>
+<!-- UI Overlays -->
+<div class="absolute inset-0 p-8 flex flex-col justify-between z-10 pointer-events-none">
+<!-- Top Row -->
+<div class="flex justify-between items-start pointer-events-auto">
+<!-- Top Left: Distance & ETE -->
+<div class="glass-panel p-6 rounded-lg space-y-4 shadow-2xl">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-medium mb-1">DIST TO WAYPOINT</p>
+<p class="mono-data text-4xl font-bold text-on-surface">42.8 <span class="text-lg font-normal text-on-surface-variant">KM</span></p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-medium mb-1">ETE</p>
+<p class="mono-data text-2xl font-medium text-on-surface">00:14:22</p>
+</div>
+</div>
+<!-- Top Right: Altitude & Vario -->
+<div class="glass-panel p-6 rounded-lg shadow-2xl flex gap-6">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-primary font-medium mb-1">ALTITUDE (MSL)</p>
+<p class="mono-data text-4xl font-bold text-primary">5,400 <span class="text-lg font-normal opacity-70">FT</span></p>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="air">air</span>
+<span class="mono-data text-secondary text-sm">BARO: 1013 hPa</span>
+</div>
+</div>
+<!-- Vario Bar -->
+<div class="flex flex-col items-center gap-2">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium">VARIO</p>
+<div class="w-3 h-24 bg-surface-container-highest rounded-full relative overflow-hidden">
+<!-- Lift segment -->
+<div class="absolute bottom-1/2 left-0 right-0 h-8 bg-gradient-to-t from-yellow-500 to-primary rounded-t-sm" style="height: 35%;"></div>
+</div>
+<p class="mono-data text-primary font-bold">+2.4</p>
+</div>
+</div>
+</div>
+<!-- Bottom Row -->
+<div class="flex justify-between items-end pointer-events-auto">
+<!-- Bottom Left: McCready & Ground Speed -->
+<div class="glass-panel p-6 rounded-lg space-y-4 shadow-2xl">
+<div class="flex gap-8">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-medium mb-1">MCCREADY</p>
+<p class="mono-data text-3xl font-bold text-on-surface">2.5</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-secondary font-medium mb-1">GS</p>
+<p class="mono-data text-3xl font-bold text-on-surface">140 <span class="text-sm font-normal">KM/H</span></p>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant/20">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mb-1">L/D RATIO</p>
+<p class="mono-data text-xl">38:1</p>
+</div>
+</div>
+<!-- Bottom Right: Wind Vector -->
+<div class="glass-panel p-6 rounded-lg shadow-2xl">
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium mb-3">WIND VECTOR</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-secondary rotate-[270deg] transform" data-icon="arrow_upward">arrow_upward</span>
+</div>
+<div>
+<p class="mono-data text-3xl font-bold text-on-surface">18 <span class="text-lg font-normal opacity-60">KT</span></p>
+<p class="mono-data text-secondary text-sm">@ 270°</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-6 left-0 right-0 flex justify-center items-center z-50">
+<div class="bg-neutral-900/80 backdrop-blur-xl rounded-full px-4 py-2 flex items-center gap-2 shadow-2xl shadow-black/40">
+<button class="bg-sky-500 text-neutral-900 rounded-full p-3 scale-90 duration-150 transition-all">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+</button>
+<button class="text-neutral-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+</button>
+<button class="text-neutral-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+</button>
+<button class="text-neutral-400 p-3 hover:text-white transition-all">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Contextual Telemetry Badge (Floating) -->
+<div class="fixed top-24 left-1/2 -translate-x-1/2 z-40 bg-surface-bright/40 backdrop-blur-lg px-6 py-2 rounded-full border border-white/5 flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+<span class="text-[10px] font-mono tracking-widest">THERMAL DETECTED</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant/30"></div>
+<span class="text-[10px] font-mono text-primary">+3.2 M/S</span>
+</div>
+</body></html>
